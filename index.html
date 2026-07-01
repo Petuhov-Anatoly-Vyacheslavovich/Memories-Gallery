@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Наши воспоминания</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- Анимированный фон с частицами -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Прелоадер -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-content">
+      <div class="preloader-spinner"></div>
+      <p>Загружаем воспоминания...</p>
+    </div>
+  </div>
+
+  <!-- Кнопка загрузки фото -->
+  <div class="upload-panel">
+    <button class="upload-btn" id="uploadBtn" title="Добавить фото">
+      <span class="btn-icon">📷</span>
+      <span class="btn-text">Добавить фото</span>
+      <div class="btn-shine"></div>
+    </button>
+    <input type="file" id="fileInput" accept="image/*" multiple hidden>
+  </div>
+
+  <!-- Кнопка очистки -->
+  <button class="clear-btn" id="clearBtn" title="Очистить все фото">
+    <span>🗑️</span>
+  </button>
+
+  <!-- Кнопка музыки -->
+  <button class="music-btn paused" id="musicBtn">
+    <span class="music-icon">🎵</span>
+    <div class="music-ripple"></div>
+  </button>
+  <audio id="music" loop>
+    <source src="media/Жанет, Руслан Чернецкий - Ты меня прости.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Индикатор количества фото -->
+  <div class="storage-info" id="storageInfo">
+    <span class="storage-icon">💾</span>
+    <span class="storage-text">Нет фото</span>
+  </div>
+
+  <div class="container">
+    <div class="gallery" id="gallery">
+
+      <!-- Заголовок -->
+      <div class="frame frame-title">
+        <div class="frame-content">
+          <div class="title-decoration">✨</div>
+          <h1 class="gradient-text">Наши воспоминания</h1>
+          <p class="subtitle">Листай вглубь, чтобы увидеть историю</p>
+          <p class="hint">↓ Используй колёсико мыши или свайп ↓</p>
+          <div class="scroll-indicator">
+            <div class="mouse">
+              <div class="wheel"></div>
+            </div>
+          </div>
+        </div>
+      </div>ы
+
+    </div>
+  </div>
+
+  <!-- Модальное окно добавления -->
+  <div class="modal" id="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>✨ Добавить воспоминание</h3>
+        <button class="modal-close" id="closeModalBtn">×</button>
+      </div>
+      <div class="form-group">
+        <label>📝 Название события</label>
+        <input type="text" id="eventTitle" placeholder="Например: Свадьба">
+      </div>
+      <div class="form-group">
+        <label>📅 Год</label>
+        <input type="number" id="eventYear" placeholder="2020" min="1900" max="2099">
+      </div>
+      <div class="form-group">
+        <label>💭 Описание</label>
+        <textarea id="eventDesc" placeholder="Расскажите об этом моменте..." rows="4"></textarea>
+      </div>
+      <div class="modal-buttons">
+        <button class="btn-cancel" id="cancelBtn">Отмена</button>
+        <button class="btn-add" id="addPhotoBtn">
+          <span>Добавить</span>
+          <div class="btn-shine"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно подтверждения удаления -->
+  <div class="modal" id="deleteModal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>🗑️ Удалить фото?</h3>
+      </div>
+      <p class="modal-warning">Это действие нельзя отменить</p>
+      <div class="modal-buttons">
+        <button class="btn-cancel" id="cancelDeleteBtn">Отмена</button>
+        <button class="btn-delete" id="confirmDeleteBtn">
+          <span>Удалить</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Уведомления -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>
